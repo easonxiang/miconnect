@@ -664,10 +664,18 @@ class MiPlayReceiver(context: Context, private val listener: Listener) {
             val fields = linkedMapOf(
                 "name" to phoneFriendlyDeviceName(),
                 "model" to "com.weenas.miconnect",
+                "deviceType" to "16",
+                "deviceId" to discovery.deviceUuid(),
                 "support" to "audio",
                 "mirrorMode" to "2",
+                "canAlonePlayCtrl" to "1",
+                "alonePlayCapacity" to "1",
+                "canHeadsetCtrl" to "0",
                 "canRevCtrl" to "1",
-                "needPos" to "1"
+                "needAblum" to "1",
+                "needLrc" to "1",
+                "needPos" to "1",
+                "videoFlowCapacity" to "0"
             )
             val body = java.io.ByteArrayOutputStream()
             fields.forEach { (key, value) ->
