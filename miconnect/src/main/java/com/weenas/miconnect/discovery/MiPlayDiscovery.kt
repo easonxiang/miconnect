@@ -60,7 +60,7 @@ internal class MiPlayDiscovery(context: Context) {
         runCatching { nsd.unregisterService(active) }
     }
 
-    private fun deviceUuid(): String {
+    internal fun deviceUuid(): String {
         prefs.getString("uuid", null)?.let { return it }
         val created = UUID.randomUUID().toString()
         prefs.edit().putString("uuid", created).commit()

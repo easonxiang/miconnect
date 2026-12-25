@@ -63,6 +63,26 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
             setPadding(0, 0, 0, 32)
         }
+        val controls = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+        }
+        val pauseButton = Button(this).apply {
+            text = "Pause"
+            setOnClickListener {
+                startService(Intent(this@MainActivity, ReceiverService::class.java).apply {
+                    action = ReceiverService.ACTION_PAUSE
+                })
+            }
+        }
+        val nextButton = Button(this).apply {
+            text = "Next"
+            setOnClickListener {
+                startService(Intent(this@MainActivity, ReceiverService::class.java).apply {
+                    action = ReceiverService.ACTION_NEXT
+                })
+            }
+        }
         val stopButton = Button(this).apply {
             text = "Stop Active Session"
             setOnClickListener {
@@ -71,10 +91,13 @@ class MainActivity : Activity() {
                 })
             }
         }
+        controls.addView(pauseButton)
+        controls.addView(nextButton)
+        controls.addView(stopButton)
         root.addView(statusView)
         root.addView(trackView)
         root.addView(progressView)
-        root.addView(stopButton)
+        root.addView(controls)
         setContentView(root)
     }
 
